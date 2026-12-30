@@ -1,10 +1,3 @@
-const ensureAuthenticated = (req, res, next) => {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  // 401 Unauthorized. The client is unauthenticated and must provide
-  // valid credentials to access the requested resource.
-  return res.sendStatus(401);
-};
+import passport from "passport";
 
-export { ensureAuthenticated };
+export const ensureAuth = passport.authenticate("jwt", { session: false });

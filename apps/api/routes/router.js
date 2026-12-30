@@ -1,13 +1,15 @@
 import { Router } from "express";
 import controller from "../controllers/controller.js";
+import { ensureAuth } from "../validators/auth.js";
 
 const router = Router();
 
 // GET
-// router.get("/", controller.indexGet);
+router.get("/profile", ensureAuth, controller.profileGet);
 
 // POST
-// router.post("/sign-up", controller.signupPost, controller.loginPost);
+router.post("/login", controller.loginPost);
+router.post("/signup", controller.signupPost);
 
 // PATCH (update part of a resource)
 // router.patch("/file/:id/rename", controller.fileRenamePatch);
