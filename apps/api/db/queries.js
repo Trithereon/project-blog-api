@@ -11,9 +11,12 @@ async function createUser({ username, hashedPassword }) {
 async function getUser({ username }) {
   return prisma.user.findUnique({ where: { username } });
 }
+async function getUserById({ id }) {
+  return prisma.user.findUnique({ where: { id } });
+}
 
 // ========= UPDATE =========
 
 // ========= DELETE =========
 
-export default { createUser, getUser };
+export default { createUser, getUser, getUserById };

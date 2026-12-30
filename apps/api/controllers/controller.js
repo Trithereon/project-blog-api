@@ -2,11 +2,12 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import db from "../db/queries.js";
 
-const profileGet = [
-  (req, res) => {
-    res.json({ id: req.user.id, username: req.user.username });
-  },
-];
+const profileGet = async (req, res) => {
+  const { id, username, posts, comments } = await db.getUserById({
+    id: Number(req.params.id),
+  });
+  res.json({ id, username, posts, comments });
+};
 
 const loginPost =
   // TODO: add validation
@@ -22,7 +23,7 @@ const loginPost =
 
     const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
       algorithm: "HS256",
-      expiresIn: "15m",
+      expiresIn: "60m",
     });
 
     res.json({

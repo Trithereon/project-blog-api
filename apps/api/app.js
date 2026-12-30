@@ -4,6 +4,7 @@ import router from "./routes/router.js";
 import passport from "passport";
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
+import db from "./db/queries.js";
 
 // Environment Variables
 const { PORT, HOST, JWT_SECRET } = process.env;
@@ -12,14 +13,6 @@ for (const [key, value] of Object.entries({ PORT, HOST, JWT_SECRET })) {
     throw new Error(`${key} is not set. Fix your .env file.`);
   }
 }
-
-const users = [
-  {
-    id: "1",
-    username: "papadopoulos",
-    passwordHash: bcrypt.hashSync("password123", 10),
-  },
-];
 
 // Authentication by JWT
 passport.use(
@@ -31,7 +24,7 @@ passport.use(
     },
     async (payload, done) => {
       try {
-        const user = users.find((user) => user.id === payload.sub);
+        const user = await db.getUserById({ id: payload.sub });
         return done(null, user || false);
       } catch (err) {
         return done(err, false);

@@ -5,7 +5,7 @@ import { ensureAuth } from "../validators/auth.js";
 const router = Router();
 
 // GET
-router.get("/profile", ensureAuth, controller.profileGet);
+router.get("/profile/:id", ensureAuth, controller.profileGet);
 
 // POST
 router.post("/login", controller.loginPost);
